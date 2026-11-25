@@ -37,11 +37,6 @@ RUN echo "deb ${os_mirror_url}${os_mirror_dist_path}deb.debian.org/debian trixie
     echo "deb ${os_mirror_url}${os_mirror_dist_path}deb.debian.org/debian-security trixie-security contrib main non-free-firmware" >> /etc/apt/sources.list && \
     rm /etc/apt/sources.list.d/debian.sources
 
-# pass --break-system-packages to pip
-# https://salsa.debian.org/cpython-team/python3/-/blob/python3.11/debian/README.venv#L58
-RUN echo "[global]" >> /etc/pip.conf && \
-    echo "break-system-packages = true" >> /etc/pip.conf
-
 # Download required dependencies by mirror/build processes.
 RUN     apt-get update && apt-get install --no-install-recommends -y \
             apt-utils \
@@ -59,8 +54,8 @@ RUN     apt-get update && apt-get install --no-install-recommends -y \
             pbuilder \
             procps \
             psmisc \
+            python3-flask \
             python3-fs \
-            python3-pip \
             python3-psutil \
             sbuild \
             schroot \
@@ -72,7 +67,6 @@ RUN     apt-get update && apt-get install --no-install-recommends -y \
         && \
         apt-get clean && \
         rm -rf /var/lib/apt/lists/* && \
-        pip3 install Flask && \
         sudo sbuild-adduser root
 
 RUN groupadd crontab

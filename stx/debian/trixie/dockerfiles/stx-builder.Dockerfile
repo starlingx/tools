@@ -88,7 +88,14 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
         proxychains \
         python3 \
         python3-apt \
+        python3-click \
+        python3-debian \
+        python3-git \
+        python3-lxml \
         python3-pip \
+        python3-progressbar \
+        python3-pycryptodome \
+        python3-requests \
         python3-ruamel.yaml \
         python3-yaml \
         repo \
@@ -109,18 +116,6 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
         rm -rf /var/lib/apt/lists/*
 
 # Python modules
-RUN pip3 --no-cache-dir install \
-    gitpython \
-    requests \
-    python-debian \
-    pulpcore_client \
-    pulp_deb_client \
-    pulp_file_client \
-    progressbar \
-    click \
-    lxml \
-    pycryptodomex
-
 RUN pip3 --no-cache-dir install \
     git+https://github.com/slittle1/aptly-api-client.git
 
