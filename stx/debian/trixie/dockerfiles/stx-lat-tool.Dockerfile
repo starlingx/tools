@@ -61,6 +61,8 @@ RUN apt-get -y update && apt-get --no-install-recommends -y install \
             procps \
             python3 \
             python3-pip \
+            python3-pycryptodome \
+            python3-requests-toolbelt \
             python3-yaml \
             rsync \
             tini \
@@ -70,8 +72,7 @@ RUN apt-get -y update && apt-get --no-install-recommends -y install \
             xz-utils \
         && \
         apt-get clean && \
-        mkdir -p /opt/LAT/SDK && \
-        pip3 install pycryptodomex requests_toolbelt
+        mkdir -p /opt/LAT/SDK
 
 # Packages for pre-patched iso creation support
 RUN apt-get -y install \
